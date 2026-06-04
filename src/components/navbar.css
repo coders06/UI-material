@@ -1,0 +1,288 @@
+/* NAVBAR BACKGROUND */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+    font-family: sans-serif;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* LOGO ANIMATION */
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.logo:hover {
+    transform: scale(1.1);
+    color: #ffd700;
+}
+
+/* LINKS */
+.links {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.link {
+    color: white;
+    text-decoration: none;
+    position: relative;
+    transition: 0.3s;
+}
+
+/* hover underline animation */
+.link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0%;
+    height: 2px;
+    background: #ffd700;
+    transition: 0.3s;
+}
+
+.link:hover {
+    color: #ffd700;
+}
+
+.link:hover::after {
+    width: 100%;
+}
+
+/* LOGOUT BUTTON */
+.logout {
+    padding: 6px 12px;
+    border: none;
+    background: crimson;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.logout:hover {
+    transform: scale(1.1);
+    background: darkred;
+    box-shadow: 0 0 15px crimson;
+}
+
+/* LANGUAGE BUTTONS */
+.langs button {
+    margin-left: 5px;
+    padding: 5px 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background: white;
+    color: black;
+    transition: 0.3s;
+}
+
+.langs button:hover {
+    transform: translateY(-3px);
+    background: #ffd700;
+    color: black;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* NAVBAR ANIMATION ENTRY */
+.navbar {
+    animation: slideDown 0.6s ease;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #87ceeb;
+    overflow: hidden;
+}
+
+.scene {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+canvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+}
+
+.pudgy-sprite {
+    position: absolute;
+    left: 50%;
+    top: 74%;
+    width: clamp(150px, 15vw, 190px);
+    height: auto;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 10;
+    filter: drop-shadow(0 18px 18px rgba(0, 70, 100, 0.25));
+    animation: pudgyPatrol 4s ease-in-out infinite;
+}
+
+@keyframes pudgyPatrol {
+    0% {
+        transform: translate(-50%, -50%) translateX(-8px) translateY(0) rotate(-2deg);
+    }
+
+    50% {
+        transform: translate(-50%, -50%) translateX(10px) translateY(-8px) rotate(2deg);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) translateX(-8px) translateY(0) rotate(-2deg);
+    }
+}
+
+.title-card {
+    position: absolute;
+    left: 24px;
+    bottom: 24px;
+    z-index: 20;
+    max-width: 300px;
+    padding: 14px 18px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(12px);
+    color: #073b4c;
+    font-family: system-ui, sans-serif;
+    box-shadow: 0 18px 40px rgba(0, 60, 90, 0.2);
+}
+
+.title-card .eyebrow {
+    margin: 0 0 6px;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.title-card h1 {
+    margin: 0;
+    font-size: 1.7rem;
+}
+
+.title-card p:last-child {
+    margin: 8px 0 0;
+}
+
+.card-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    border: 0;
+    background: transparent;
+    color: rgba(7, 59, 76, 0.72);
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.card-close:hover {
+    color: #073b4c;
+}
+
+.info-toggle {
+    position: absolute;
+    left: 24px;
+    bottom: 24px;
+    z-index: 21;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(12px);
+    color: #073b4c;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 14px 30px rgba(0, 80, 120, 0.16);
+
+    opacity: 0;
+    transform: scale(0.8);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.title-card {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.scene.info-hidden .title-card {
+    opacity: 0;
+    transform: translateY(18px);
+    pointer-events: none;
+}
+
+.scene.info-hidden .info-toggle {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+@keyframes pudgyFloat {
+    0% {
+        transform: translate(-50%, -50%) translateY(0) rotate(-2deg);
+    }
+
+    50% {
+        transform: translate(-50%, -50%) translateY(-12px) rotate(2deg);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) translateY(0) rotate(-2deg);
+    }
+}
+
+@media (max-width: 650px) {
+    .pudgy-sprite {
+        top: 65%;
+        width: 120px;
+    }
+
+    .title-card {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        max-width: none;
+        padding: 10px 12px;
+    }
+
+    .title-card h1 {
+        font-size: 1.2rem;
+    }
+
+    .title-card p:last-child {
+        font-size: 0.8rem;
+    }
+
+    .info-toggle {
+        left: 10px;
+        bottom: 10px;
+    }
+}
