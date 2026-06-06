@@ -2,6 +2,8 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import i18n from "../i18n";
 import "./navbar.css";
+import { Link } from "react-router-dom";
+import Button from "@mui/material/Button";
 
 function Navbar() {
     const { t } = useTranslation();
@@ -16,17 +18,15 @@ function Navbar() {
             <div className="logo">{t("title")}</div>
 
             <div className="links">
-                <a href="#" className="link">
+                <Link to="/" className="link">
                     {t("home")}
-                </a>
+                </Link>
 
-                <a href="#" className="link">
+                <Link to="/books" className="link">
                     {t("books")}
-                </a>
+                </Link>
 
-                <button className="logout">
-                    {t("logout")}
-                </button>
+                <Button variant="outlined">Outlined</Button>
             </div>
 
             <div className="langs">
